@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SIMONINI — Искусство итальянских мясных традиций</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --header-h: 80px;
+  --bg-dark: #f5f3f0;
+  --muted-bg: #ede9e4;
+  --marble-tint: rgba(215, 54, 54, 0.02);
+  --italian-green: rgba(34,139,34,0.85);
+  --italian-white: rgba(20,20,20,0.98);
+  --italian-red: rgba(167, 167, 167, 0.85);
+  --burgundy: #8b3a3a;
+  --muted-text: #6b6965;
+  --card-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  --glass: rgba(0,0,0,0.04);
+  --transition-fast: 220ms;
+  --content-width: 1200px;
+  --base-font-size: 17px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: 'Lora', serif;
+  background-color: var(--bg-dark);
+  color: #1c1c1c;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.9;
+  font-size: var(--base-font-size);
+  overflow-x:hidden;
+}
+
+.body-texture{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    url('images/texture.png'),
+    radial-gradient(circle at 40% 35%, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.01) 20%, rgba(255,255,255,0) 45%),
+    radial-gradient(circle at 60% 60%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.005) 18%, rgba(255,255,255,0) 45%),
+    linear-gradient(180deg, rgba(250,248,245,0.9), rgba(248,246,243,0.95));
+  background-blend-mode: overlay, screen, screen, normal;
+  background-size: auto, 600px 600px, 400px 400px, cover;
+  filter: blur(6px) saturate(0.95);
+  opacity:0.92;
+  transition: opacity 380ms ease, transform 600ms ease;
+}
+
+.container{ max-width:var(--content-width); margin:0 auto; padding:0 20px; position:relative; z-index:10; }
+
+header[role="banner"]{
+  height:var(--header-h);
+  position:fixed; top:0; left:0; right:0; z-index:1100;
+  display:flex; align-items:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  transition: background 300ms ease, box-shadow 300ms ease;
+}
+header.scrolled{
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.85));
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.logo{ height: 80px; display:block; }
+
+/* Контейнер внутри header теперь не центрирует контент, просто задаёт максимальную ширину */
+header .container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+main{ display:block; padding-top: calc(var(--header-h) + 26px); }
+
+.hero{
+  min-height: calc(100vh - var(--header-h));
+  display:flex; gap:34px; align-items:center; justify-content:space-between;
+  padding: 36px 0 60px;
+}
+.hero-left{ flex:0 0 60%; max-width:60%; padding-left:20px; padding-right:20px; }
+.hero-right{ flex:0 0 36%; max-width:36%; border-radius:12px; overflow:hidden; min-height:360px; box-shadow: var(--card-shadow); }
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(56px, 7.2vw, 96px);
+  line-height: 0.9;
+  margin-bottom: 14px;
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  background-image: linear-gradient(
+    90deg,
+    rgb(45, 139, 45) 0%,
+    rgb(45, 139, 45) 32%,
+    rgb(45, 139, 45) 33.333%,
+    rgb(225, 225, 225) 33.6%,
+    rgb(225, 225, 225) 66.4%,
+    rgb(190, 45, 45) 66.666%,
+    rgb(190, 45, 45) 68%,
+    rgba(190,45,45) 100%
+  );
+  background-size: 100% 100%;
+}
+
+/* Тёмная тема — градиент с белой серединой */
+[data-theme="dark"] .brand {
+  background-image: linear-gradient(
+    90deg,
+    rgba(45,139,45,0.88) 0%,
+    rgba(45,139,45,0.72) 32%,
+    rgba(45,139,45,0.55) 33.333%,
+    rgba(245,242,239,0.98) 33.6%,
+    rgba(245,242,239,0.98) 66.4%,
+    rgba(190,45,45,0.55) 66.666%,
+    rgba(190,45,45,0.75) 68%,
+    rgba(190,45,45,0.9) 100%
+  );
+  text-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.hero-sub{ color: var(--burgundy); font-weight:700; font-size:1.05rem; margin-bottom:12px; }
+.hero-desc{ color:var(--muted-text); font-size:1.06rem; max-width:760px; font-weight:600; margin-bottom:18px; }
+
+.controls{ display:flex; gap:12px; align-items:center; margin-top:6px; }
+.btn{
+  display:inline-block; padding:10px 18px; border-radius:8px;
+  background: rgba(29, 29, 29, 0.115); border:1px solid rgba(0, 0, 0, 0.088);
+  color:#1c1c1c; text-decoration:none; font-weight:600; transition: transform var(--transition-fast), background 0.3s ease;
+}
+.btn:hover{ transform: translateY(-3px); background: rgba(70, 70, 70, 0.15); }
+
+.hero-right img, .hero-right video{ width:100%; height:100%; object-fit:cover; display:block; filter: brightness(1) contrast(1.05); }
+
+.section{ padding:72px 0; }
+.section .container{ padding:0 20px; }
+
+.section-title{
+  font-family: 'Cormorant Garamond', serif;
+  font-weight:600;
+  font-size: clamp(26px, 3.4vw, 36px);
+  color: var(--burgundy);
+  text-align:center;
+  margin-bottom:8px;
+}
+.section-title::after{
+  content:"";
+  display:block;
+  height:6px;
+  width:240px;
+  margin:10px auto 0;
+  border-radius:4px;
+  background: linear-gradient(90deg,
+    rgba(45,139,45,0.48) 0%,
+    rgba(245,242,239,0.6) 48%,
+    rgba(190,45,45,0.48) 100%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.38);
+}
+
+.products{ margin-top:28px; display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card{
+  background: rgba(255,255,255,0.8);
+  border:1px solid rgba(0,0,0,0.06);
+  border-radius:12px; overflow:hidden; padding:14px; display:flex; flex-direction:column;
+  box-shadow: var(--card-shadow); transition: transform 300ms ease, box-shadow 300ms ease;
+  transform: translateY(18px); opacity:0;
+}
+.card:hover{ transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+.card img{ width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:12px; }
+.card h4{ font-family:'Cormorant Garamond', serif; color: var(--burgundy); margin-bottom:8px; font-size:1.06rem; }
+.card p{ color:var(--muted-text); font-size:0.98rem; line-height:1.6; flex-grow:1; font-weight:600; }
+
+.stats{ display:flex; gap:16px; justify-content:center; align-items:center; margin-top:22px; flex-wrap:wrap; }
+.stat{ min-width:150px; background: rgba(29, 29, 29, 0.07); border:1px solid rgba(0, 0, 0, 0.088); padding:12px; border-radius:8px; text-align:center; transform: translateY(14px); opacity:0; }
+.stat .num{ font-weight:700; font-size:20px; color: #1b1b1b; }
+
+footer{ padding:36px 0 60px; border-top:1px solid rgba(0,0,0,0.08); background: linear-gradient(180deg, rgba(0,0,0,0.01), rgba(0,0,0,0.03)); }
+.footer-inner{ display:flex; gap:20px; align-items:center; justify-content:space-between; max-width:var(--content-width); margin:0 auto; padding:0 20px; color:var(--muted-text); }
+.footer-left{ font-size:0.98rem; }
+.footer-right{ text-align:right; font-size:0.95rem; color:var(--muted-text); }
+.footer-decor{ display:block; height:6px; width:160px; margin:8px 0 12px;
+  background: linear-gradient(90deg, rgba(45,139,45,0.42) 0%, rgba(245,242,239,0.55) 48%, rgba(190,45,45,0.42) 100%);
+  opacity:0.85;
+}
+/* Светлая тема — тёмный цвет для слогана */
+.footer-slogan { 
+  font-style: italic; 
+  color: #4a4a4ae3;  /* тёмно-серый для светлой темы */
+  font-family: 'Lora', serif; 
+  margin-top: 6px; 
+}
+
+/* Тёмная тема — светлый цвет для слогана */
+[data-theme="dark"] .footer-slogan { 
+  color: rgba(255,255,255,0.7); 
+}
+
+a:focus{ outline: 2px solid rgba(255,255,255,0.06); outline-offset:3px; }
+
+@keyframes fadeUp {
+  from{ opacity:0; transform: translateY(18px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+@media (max-width:1100px){
+  .hero{ flex-direction:column-reverse; gap:18px; padding-bottom:36px; }
+  .hero-left{ max-width:100%; flex-basis:100%; }
+  .hero-right{ max-width:100%; flex-basis:100%; height:46vh; min-height:240px; }
+  .footer-inner{ flex-direction:column; text-align:center; gap:8px; }
+  .footer-right{ text-align:center; }
+}
+
+@media (max-width: 600px) {
+
+  :root {
+    --base-font-size: 15px;
+    --header-h: 58px;
+  }
+
+  body {
+    font-size: var(--base-font-size);
+    line-height: 1.55;
+  }
+
+  header[role="banner"] {
+    height: var(--header-h);
+  }
+
+  .logo {
+    height: 54px;
+  }
+
+  .brand {
+    font-size: clamp(30px, 9vw, 38px);
+    margin-bottom: 10px;
+    line-height: 0.95;
+  }
+
+  .hero {
+    padding-top: 12px;
+    padding-bottom: 24px;
+    gap: 12px;
+  }
+
+  .hero-left {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .controls .btn {
+    padding: 8px 14px;
+    font-size: 0.92rem;
+  }
+
+  .hero-right {
+    min-height: 200px;
+    height: 34vh;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-title {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .section-title::after {
+    width: 160px;
+    height: 4px;
+    margin-top: 6px;
+  }
+
+  .products {
+    gap: 14px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card img {
+    height: 120px;
+  }
+
+  .card h4 {
+    font-size: 1rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+  }
+
+  .stat {
+    min-width: 120px;
+    padding: 10px;
+  }
+
+  .stat .num {
+    font-size: 18px;
+  }
+
+  .footer-inner {
+    padding: 0 10px;
+  }
+
+  .footer-left,
+  .footer-right {
+    font-size: 0.88rem;
+  }
+}
+
+#about,
+#raw,
+#quality {
+  scroll-margin-top: 90px;
+}
+
+/* ===== ПЕРЕКЛЮЧАТЕЛЬ ТЕМ (исправленное позиционирование) ===== */
+.theme-toggle{
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1110;
+}
+
+.switch{
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 64px;
+  height: 32px;
+  background: #e0e0e0;  /* светлая тема — непрозрачный фон */
+  border-radius: 40px;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.08);
+  transition: background 0.3s;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.switch input{ display: none; }
+
+.slider{
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  left: 3px;
+  transition: transform 0.3s cubic-bezier(0.4,0.0,0.2,1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+input:checked + .slider{
+  transform: translateX(32px);
+}
+
+.icon{
+  position: absolute;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+.sun{ left: 8px; }
+.moon{ right: 8px; }
+
+/* ===== ТЁМНАЯ ТЕМА ===== */
+[data-theme="dark"]{
+  --bg-dark: #0b0b0b;
+  --muted-bg: #0f0f0f;
+  --marble-tint: rgba(220,220,220,0.02);
+  --italian-green: rgba(45,139,45,0.80);
+  --italian-white: rgba(245,242,239,0.98);
+  --italian-red: rgba(190,45,45,0.85);
+  --burgundy: #7b0019;
+  --muted-text: #c8c6c2;
+  --card-shadow: 0 12px 36px rgba(0,0,0,0.55);
+  --glass: rgba(255,255,255,0.03);
+}
+
+[data-theme="dark"] body{
+  background-color: var(--bg-dark);
+  color:#fff;
+}
+
+[data-theme="dark"] .body-texture{
+  background-image:
+    url('images/texture.png'),
+    radial-gradient(circle at 40% 35%, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 20%, rgba(0,0,0,0) 45%),
+    radial-gradient(circle at 60% 60%, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.005) 18%, rgba(0,0,0,0) 45%),
+    linear-gradient(180deg, rgba(10,10,10,0.9), rgba(3,3,3,0.95));
+}
+
+/* ===== ИСПРАВЛЕННЫЙ HEADER ===== */
+header[role="banner"]{
+  height: var(--header-h);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 243, 240, 0.65);  /* полупрозрачный бежевый, а не чисто белый */
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: background 300ms ease, box-shadow 300ms ease;
+}
+
+/* При скролле становится плотнее */
+header.scrolled{
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* Контейнер для логотипа */
+header .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  padding: 0;
+  flex: 0 1 auto;  /* убираем flex: 1 */
+}
+
+/* Тумблер */
+.theme-toggle {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1110;
+}
+
+/* ===== ТЁМНАЯ ТЕМА — HEADER ===== */
+[data-theme="dark"] header[role="banner"]{
+  background: rgba(10, 10, 10, 0.65);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+[data-theme="dark"] header.scrolled{
+  background: rgba(6, 6, 6, 0.92);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+[data-theme="dark"] header.scrolled{
+  background: linear-gradient(180deg, rgba(6,6,6,0.9), rgba(6,6,6,0.7));
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+[data-theme="dark"] .btn{
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.05);
+  color:#fff;
+}
+
+[data-theme="dark"] .btn:hover{
+  background: rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:none;
+}
+
+[data-theme="dark"] .card:hover{
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+[data-theme="dark"] .stat{
+  background: rgba(255,255,255,0.02);
+  border:none;
+}
+
+[data-theme="dark"] .stat .num{
+  color: var(--italian-white);
+}
+
+[data-theme="dark"] footer{
+  border-top:1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(180deg, rgba(0,0,0,0.01), rgba(0,0,0,0.04));
+}
+
+[data-theme="dark"] .switch{
+  background: #444;
+  border-color: rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 3px rgba(255,255,255,0.05);
+}
+
+</style>
+</head>
+<body>
+
+<div class="body-texture" id="bgTexture" aria-hidden="true"></div>
+
+<header role="banner" id="siteHeader">
+  <div class="container">
+    <a href aria-label="SIMONINI — главная">
+      <img src="simonini-logo.png" alt="SIMONINI" class="logo" id="siteLogo">
+    </a>
+  </div>
+  <!-- Тумблер теперь вне контейнера, привязан к header -->
+  <div class="theme-toggle">
+    <label class="switch">
+      <span class="icon sun">☀</span>
+      <span class="icon moon">☾</span>
+      <input type="checkbox" id="themeSwitch">
+      <span class="slider"></span>
+    </label>
+  </div>
+</header>
+
+<main id="mainContent" role="main">
+
+  <section id="home" class="hero" aria-label="Главный экран">
+    <div class="hero-left container">
+      <h1 class="brand" aria-hidden="false">SIMONINI</h1>
+
+      <div class="hero-sub">Искусство итальянских мясных традиций</div>
+
+      <p class="hero-desc">
+        Семейная мастерская, основанная в 1999 году, где сохраняют ремесленные рецептуры и сочетают их с современными
+        стандартами производства. Отбор сырья, выдержка и ручная подработка — наша повседневная забота о вкусе.
+      </p>
+
+      <div class="controls">
+        <a class="btn" id="learnBtn">Узнать о нас</a>
+      </div>
+    </div>
+
+    <div class="hero-right container" aria-hidden="false">
+      <img src="ChatGPT Image 19 дек. 2025 г., 12_28_24.png" alt="Производство SIMONINI">
+    </div>
+  </section>
+
+  <section id="about" class="section" aria-labelledby="aboutTitle">
+    <div class="container">
+      <h2 id="aboutTitle" class="section-title">О бренде SIMONINI</h2>
+
+      <p style="color:var(--muted-text); font-size:1.08rem; font-weight:600; max-width:1000px; margin:0 auto 12px;">
+        Идея бренда родилась из стремления создавать продукты, которые рассказывают историю мастеров и регионов.
+        С первых дней (начало работы — 1999 год) мы систематически совершенствовали технологию производства и
+        расширяли ассортимент. В 2018 году открыта новая площадка в Калининградской области, отвечающая высоким
+        требованиям качества и логистики. Наша миссия — предлагать честный продукт: без компромиссов по сырью и технологиям.
+      </p>
+
+      <div class="stats" style="margin-top:18px;">
+        <div class="stat"><div class="num">2 400 м²</div><div style="color:var(--muted-text);font-size:13px;margin-top:6px">производственных площадей</div></div>
+        <div class="stat"><div class="num">100+</div><div style="color:var(--muted-text);font-size:13px;margin-top:6px">наименований продукции</div></div>
+        <div class="stat"><div class="num">60+</div><div style="color:var(--muted-text);font-size:13px;margin-top:6px">регионов присутствия</div></div>
+      </div>
+
+      <div class="products" style="margin-top:28px;">
+        <article class="card" aria-label="Прошутто — выдержанное">
+          <img src="image-Photoroom.png" alt="Прошутто">
+          <h4>Прошутто — выдержанное</h4>
+          <p>Нежная текстура и мягкая солёность, выдержка по традиционной технологии — для ценителей классики.</p>
+        </article>
+
+        <article class="card" aria-label="Авторская салями">
+          <img src="image-Photoroom.png" alt="Салями">
+          <h4>Авторская салями</h4>
+          <p>Ручная формовка и тонкая специя — мини-формат для дегустаций и подарков.</p>
+        </article>
+
+        <article class="card" aria-label="Брезаола">
+          <img src="image-Photoroom.png" alt="Брезаола">
+          <h4>Брезаола</h4>
+          <p>Вяленая говяжья вырезка: изысканный профиль для ресторанных сетов и гастрономических сетов.</p>
+        </article>
+
+        <article class="card" aria-label="Нарезки премиум">
+          <img src="image-Photoroom.png" alt="Нарезки">
+          <h4>Нарезки премиум</h4>
+          <p>Ровная тонкая нарезка в удобных упаковках — для HoReCa и домашнего использования.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="raw" class="section" aria-labelledby="rawTitle">
+    <div class="container">
+      <h2 id="rawTitle" class="section-title">Сырьё — откуда начинается качество</h2>
+
+      <p style="color:var(--muted-text); font-size:1.04rem; font-weight:600; max-width:1000px; margin:0 auto 12px;">
+        Мы работаем с проверенными фермами, тщательно проверяем качество кормления и условия содержания животных.
+        Каждая партия сырья проходит входной контроль и документируется — это база нашей ответственности за продукт.
+      </p>
+
+      <div class="products" style="margin-top:20px;">
+        <article class="card" aria-label="Отборные породы">
+          <img src="images/raw_meat_1.webp" alt="Отборное мясо">
+          <h4>Отборные породы</h4>
+          <p>Тесное сотрудничество с фермерами и выбор пород, дающих необходимую структуру и вкус мяса.</p>
+        </article>
+
+        <article class="card" aria-label="Входной контроль">
+          <img src="ChatGPT Image 19 дек. 2025 г., 12_28_24.png" alt="Контроль">
+          <h4>Входной контроль</h4>
+          <p>Документальная проверка и органолептический контроль перед запуском в производство.</p>
+        </article>
+
+        <article class="card" aria-label="Условия хранения">
+          <img src="images/raw_storage.webp" alt="Хранение">
+          <h4>Условия хранения</h4>
+          <p>Камеры с контролем температуры и влажности для корректной выдержки и безопасности продукта.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="quality" class="section" aria-labelledby="qualityTitle">
+    <div class="container">
+      <h2 id="qualityTitle" class="section-title">Производство и контроль качества</h2>
+
+      <p style="color:var(--muted-text); font-size:1.02rem; max-width:1000px; margin:0 auto 12px;">
+        Современное оборудование и лабораторные проверки на каждом этапе. Технологические карты и регламентные процедуры
+        позволяют воспроизводить профиль вкуса и соблюдать стандарты безопасности.
+      </p>
+
+      <div class="products" style="margin-top:18px;">
+        <article class="card" aria-label="Оборудование">
+          <img src="images/equipment1.webp" alt="Оборудование">
+          <h4>Оборудование</h4>
+          <p>Линии для нарезки, копчения и упаковки, настроенные на стабильность рецептуры.</p>
+        </article>
+
+        <article class="card" aria-label="Лаборатория">
+          <img src="images/lab.webp" alt="Лаборатория">
+          <h4>Лаборатория</h4>
+          <p>Микробиологические и физико-химические проверки для контроля качества и безопасности.</p>
+        </article>
+
+        <article class="card" aria-label="Логистика">
+          <img src="images/warehouse.webp" alt="Логистика">
+          <h4>Логистика</h4>
+          <p>Оптимизированные маршруты и упаковки сохраняют свежесть при доставке партнёрам.</p>
+        </article>
+
+        <article class="card" aria-label="Сырьё">
+          <img src="images/raw_inspect.webp" alt="Контроль сырья">
+          <h4>Сырьё</h4>
+          <p>Документированная и прозрачная цепочка поставок — основа доверия к продукту.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div>МК «Голубевский», г. Калининград, пос. Голубево, ул. Центральная, 31</div>
+      <div style="margin-top:6px">тел. +7 (911) 121-96-04 | mustafinmail@gmail.com</div>
+    </div>
+
+    <div class="footer-right">
+      <div class="footer-decor" aria-hidden="true"></div>
+      <div class="footer-slogan">Tradizione – Qualità – Passione</div>
+      <div style="margin-top:10px; color:var(--muted-text)">© 2026 SIMONINI. Все права защищены.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('learnBtn')?.addEventListener('click', function(e){
+  e.preventDefault();
+  const t = document.getElementById('about');
+  const header = document.getElementById('siteHeader');
+
+  if (!t || !header) return;
+
+  const headerH = header.offsetHeight;
+  const targetY = t.getBoundingClientRect().top + window.scrollY - headerH - 12;
+
+  window.scrollTo({
+    top: targetY,
+    behavior: 'smooth'
+  });
+});
+
+(function(){
+  const header = document.querySelector('header[role="banner"]');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 28);
+  });
+})();
+
+(function(){
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.animation = 'fadeUp 560ms ease forwards';
+        const cards = entry.target.querySelectorAll('.card');
+        cards.forEach((c, i) => {
+          c.style.animation = 'fadeUp 560ms ease ' + (120 + i*90) + 'ms forwards';
+        });
+        const stats = entry.target.querySelectorAll('.stat');
+        stats.forEach((s, i) => {
+          s.style.animation = 'fadeUp 560ms ease ' + (100 + i*80) + 'ms forwards';
+        });
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.opacity = 0;
+    s.style.transform = 'translateY(18px)';
+    io.observe(s);
+  });
+
+  window.addEventListener('load', () => {
+    const heroLeft = document.querySelector('.hero-left');
+    const heroMedia = document.querySelector('.hero-right');
+    if(heroLeft) heroLeft.style.animation = 'fadeUp 560ms ease 80ms forwards';
+    if(heroMedia) heroMedia.style.animation = 'fadeUp 560ms ease 220ms forwards';
+  });
+})();
+
+(function(){
+  const bg = document.getElementById('bgTexture');
+  const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+  window.addEventListener('scroll', () => {
+    const scroll = window.scrollY;
+    const max = docHeight - window.innerHeight;
+    const pct = Math.min(1, (scroll / Math.max(1, max)));
+    const base = 0.92;
+    const newOpacity = Math.max(0.78, base - pct * 0.14);
+    bg.style.opacity = newOpacity.toFixed(2);
+    const scale = 1 + (pct * 0.01);
+    bg.style.transform = 'scale(' + scale + ')';
+  });
+})();
+
+/* ===== ЛОГИКА ТЕМЫ ===== */
+(function(){
+  const toggle = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    html.setAttribute('data-theme', saved);
+    toggle.checked = saved === 'dark';
+  } else {
+    html.removeAttribute('data-theme');
+    toggle.checked = false;
+    localStorage.setItem('theme', 'light');
+  }
+
+  toggle.addEventListener('change', () => {
+    const theme = toggle.checked ? 'dark' : 'light';
+    if (theme === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+    } else {
+      html.removeAttribute('data-theme');
+    }
+    localStorage.setItem('theme', theme);
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      const theme = e.matches ? 'dark' : 'light';
+      if (theme === 'dark') {
+        html.setAttribute('data-theme', 'dark');
+        toggle.checked = true;
+      } else {
+        html.removeAttribute('data-theme');
+        toggle.checked = false;
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
